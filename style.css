@@ -1,0 +1,118 @@
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.wrapper {
+  width: 600px;
+  height: 450px;
+  background-color: white;
+  display: flex;
+  border-radius: 10px; /* Köşeleri yuvarlayalım, şık durur */
+  overflow: hidden;    /* Resmin köşeleri taşmasın */
+}
+
+.image-abc, .content {
+  flex: 1; /* Sol ve sağ taraf 600px'i eşit paylaşır */
+  height: 100%; 
+  object-fit: cover;
+}
+
+.content * {
+  margin: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* kritik */
+  gap: 20px;
+  padding-left: 30px;
+}
+
+/* Buton için temel bir stil */
+.add-btn {
+  background-color: #3c8067;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+
+  width: 100%; /* Buton kutuyu tam kaplasın */
+}
+
+.add-btn:hover {
+  background-color: #2a5a48;
+}
+
+.image-abc img {
+ width: 100%; 
+ display: block; /* Resmin altında kalan küçük boşluğu siler */
+}
+
+.content h1{
+  font-size: 36px;
+}
+
+.content h2{
+  color:hsl(228, 12%, 48%);
+}
+
+.content p{
+  color:hsl(228, 12%, 48%);
+  font-size:20px;
+}
+
+.content h3{
+  color: hsl(158, 42%, 18%);
+  font-size: 40px;
+}
+
+.price-container {
+  display: flex;
+  align-items: center; /* Dikeyde ortalar */
+  gap: 15px;           /* Aralarındaki boşluk */
+}
+
+.current-price {
+  color: #3c8067;      /* Tasarımdaki o yeşil tonu */
+  font-family: 'Fraunces', serif; /* Serif fontu kullanılmış */
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1; /* Metnin kendi yüksekliği kadar alan tanı */
+  display: inline-block; /* Genişliği ve yüksekliği daha iyi kontrol etmesini sağlar */
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #6c7289;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+}
+
+@media (max-width: 375px) {
+  .wrapper {
+    flex-direction: column; /* Yan yana olan yapıyı alt alta getirir */
+    width: 90%;            /* Mobilde ekranın kenarlarına yapışmaması için */
+    height: auto;          /* Sabit yükseklik varsa iptal eder, içeriğe göre uzar */
+  }
+
+  .image-abc, .content {
+    flex: none;            /* Masaüstündeki eşit paylaşım ayarını sıfırlar */
+    width: 100%;           /* Her ikisinin de tam genişlik kaplamasını sağlar */
+  }
+
+  .image-abc img {
+    height: 240px;         /* Mobilde resmin çok devasa durmaması için bir yükseklik */
+    object-fit: cover;
+  }
+}
