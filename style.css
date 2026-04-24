@@ -1,3 +1,17 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Main ve Footer alt alta gelsin diye */
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 100%; /* İçindeki container'ın düzgün ortalanması için */
+    display: flex;
+    justify-content: center;
+}
+
 .container{
   display:flex;
   justify-content:center;
